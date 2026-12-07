@@ -1,0 +1,103 @@
+{
+  "website_id": "my_processing_project",
+  "database_engine": "sql_server",
+  "external_sql_url": null,
+  "note": "Set external_sql_url in Chatbot Admin -> App Connections once the developer provides the read-only SQL bridge URL.",
+  "user_id_column": "customcol_user_uid",
+  "role_table_permissions": {
+    "admin": ["*"],
+    "worker": [
+      "item_table",
+      "itemgroup_table",
+      "unit_table",
+      "unitconv_table",
+      "uqc_table",
+      "process_table",
+      "invmas_table",
+      "invtrn_table",
+      "dcmas_table",
+      "dctrn_table",
+      "fin_table",
+      "chk_table",
+      "entrynum_table",
+      "counter_table",
+      "area_table",
+      "country_table",
+      "state_table",
+      "district_table",
+      "tax_table"
+    ],
+    "user": [
+      "item_table",
+      "itemgroup_table",
+      "unit_table",
+      "uqc_table",
+      "process_table",
+      "country_table",
+      "state_table",
+      "district_table",
+      "customcol_table"
+    ],
+    "guest": [
+      "item_table",
+      "itemgroup_table",
+      "unit_table",
+      "process_table",
+      "country_table",
+      "state_table",
+      "district_table"
+    ]
+  },
+  "excluded_sensitive_columns": {
+    "company_table": [
+      "company_psswrd",
+      "company_cnfirmpsswrd",
+      "company_resetpwd",
+      "company_pan",
+      "company_gstin",
+      "company_phone",
+      "company_mobile",
+      "company_email",
+      "company_logo1",
+      "company_logo2"
+    ],
+    "user_table": ["user_password", "user_confirmpassword", "user_rights"],
+    "ledger_table": [
+      "ledger_gstin",
+      "ledger_pan",
+      "ledger_bankaccno",
+      "ledger_bankifsc",
+      "ledger_bankname",
+      "ledger_phone",
+      "ledger_mobile",
+      "ledger_emailid",
+      "ledger_image",
+      "ledger_opening"
+    ],
+    "doc_table": ["doc_basestr"],
+    "privilege_table": ["privilege_mobile", "privilege_add1", "privilege_add2", "privilege_dob", "privilege_weddate"],
+    "mrp_table": ["mrp_cost", "mrp_prate"],
+    "salemas_table": ["salemas_add1", "salemas_add2", "salemas_add3", "salemas_add4", "salemas_add5"],
+    "dcmas_table": ["dcmas_add1", "dcmas_add2", "dcmas_add3", "dcmas_add4", "dcmas_add5", "dcmas_vehicleno"]
+  },
+  "admin_only_tables": [
+    "user_table",
+    "company_table",
+    "vch_table",
+    "clgstk_table",
+    "attendance_table",
+    "salarytype_table",
+    "staffsalary_table",
+    "leddet_table",
+    "doc_table",
+    "margin_table",
+    "mrp_table",
+    "salemas_table",
+    "saletrn_table",
+    "billdaily_table",
+    "billmonthly_table",
+    "billyearly_table",
+    "addon_table",
+    "privilege_table"
+  ]
+}

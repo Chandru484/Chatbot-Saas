@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal AI Chatbot — Integration Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    h1 { color: #1e3a8a; margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+    }
+    .card h3 { margin-top: 0; font-size: 15px; color: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <span class="badge" style="margin-bottom: 0;">Standalone Embeddable Widget</span>
+      <div style="display: flex; gap: 12px; font-size: 13.5px;">
+        <a href="/docs" style="color: #2563eb; text-decoration: none; font-weight: 600;">🧾 Platform API Docs</a>
+        <span style="color: #cbd5e1;">•</span>
+        <a href="/chatbot-admin" style="color: #475569; text-decoration: none; font-weight: 500;">⚙️ Chatbot Admin</a>
+      </div>
+    </div>
+    <h1>Universal AI Chatbot Platform</h1>
+    <p>
+      This demo page simulates an external website or application embedding the Universal AI Chatbot.
+      Look at the <strong>bottom-right corner</strong> to interact with the floating chatbot widget.
+    </p>
+
+    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 18px; margin: 20px 0;">
+      <h3 style="margin-top: 0; color: #166534; font-size: 16px;">👥 Live Candidate Profile Switcher & User Data Isolation Testing</h3>
+      <p style="font-size: 13.5px; color: #15803d; margin-bottom: 14px;">
+        Click any candidate below to simulate their login session. The chatbot widget automatically switches candidate questions, applies <strong>strict user database boundaries</strong>, and prevents cross-user receipt leakage:
+      </p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+        <button onclick="switchRole('admin', 'adm_demo_01', 'Rajesh Kumar (Admin)')" style="background: #1e40af; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+          <div style="font-weight: 700; font-size: 13px;">👑 Admin: Rajesh Kumar</div>
+          <div style="font-size: 11px; opacity: 0.9; margin-top: 2px;">ID: adm_demo_01 • Full Project Access</div>
+        </button>
+
+        <button onclick="switchRole('user', 'usr_demo_123', 'Priya Sharma (User 1)')" style="background: #0284c7; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+          <div style="font-weight: 700; font-size: 13px;">👤 User 1: Priya Sharma</div>
+          <div style="font-size: 11px; opacity: 0.9; margin-top: 2px;">ID: usr_demo_123 • Owns: Vikram Tech (₹300)</div>
+        </button>
+
+        <button onclick="switchRole('user', 'usr_demo_456', 'Arun Vijay (User 2)')" style="background: #7c3aed; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+          <div style="font-weight: 700; font-size: 13px;">👤 User 2: Arun Vijay</div>
+          <div style="font-size: 11px; opacity: 0.9; margin-top: 2px;">ID: usr_demo_456 • Owns: LIMRAS Elec (₹1,850)</div>
+        </button>
+
+        <button onclick="switchRole('worker', 'wrk_demo_99', 'Murugan (Worker)')" style="background: #0d9488; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+          <div style="font-weight: 700; font-size: 13px;">🛠️ Worker: Murugan</div>
+          <div style="font-size: 11px; opacity: 0.9; margin-top: 2px;">ID: wrk_demo_99 • Warehouse Ops</div>
+        </button>
+      </div>
+
+      <div id="roleStatus" style="padding: 8px 12px; background: #ffffff; border: 1px solid #dcfce7; border-radius: 6px; font-size: 12.5px; color: #166534; font-weight: 500;">
+        Active Session: <strong>User 1 (Priya Sharma - usr_demo_123)</strong> • Owned: Vikram Technologies & S.K. Stationery
+      </div>
+
+      <div style="margin-top: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 12.5px;">
+        <strong style="color: #0f172a;">🧪 How to verify User Isolation right now:</strong>
+        <ol style="margin: 6px 0 0 20px; line-height: 1.6; color: #334155;">
+          <li>Switch to <strong>User 1 (Priya)</strong> ➡️ Ask: <em>"Show my receipts"</em> ➡️ Bot shows <strong>Vikram Technologies (₹300)</strong>.</li>
+          <li>Still as <strong>User 1 (Priya)</strong> ➡️ Ask: <em>"Show me LIMRAS electricals"</em> ➡️ Bot returns <strong>0 records</strong> (strictly blocked because LIMRAS belongs to Arun).</li>
+          <li>Switch to <strong>User 2 (Arun)</strong> ➡️ Ask: <em>"Show my receipts"</em> ➡️ Bot shows <strong>LIMRAS ELECTRICAL AGENCY (₹1,850)</strong>.</li>
+          <li>Switch to <strong>Admin (Rajesh)</strong> ➡️ Ask: <em>"Show all receipts"</em> ➡️ Bot accesses all receipts across both users.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Embed Code Snippet</h3>
+    <pre>&lt;!-- Add this snippet to any website or web application --&gt;
+&lt;script
+  src="http://localhost:8080/widget.js"
+  data-website-id="site_demo"
+  async&gt;
+&lt;/script&gt;</pre>
+
+    <div class="features">
+      <div class="card">
+        <h3>🌐 Multilingual (Tamil & English)</h3>
+        <p>Switch between English and தமிழ் at any time directly in the widget header.</p>
+      </div>
+      <div class="card">
+        <h3>🎙️ Voice Assistant (STT & TTS)</h3>
+        <p>Press the microphone button to speak, or click the speaker button to hear replies aloud.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Multi-Provider AI Fallback</h3>
+        <p>Uses Groq API key rotation with secondary fallback so the bot never goes down.</p>
+      </div>
+      <div class="card">
+        <h3>🤝 Human Support Handoff</h3>
+        <p>Click "Talk to Human Agent" to trigger seamless escalation to Tawk.to.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embed the Chatbot Widget from the local server -->
+  <script src="/widget.js" data-website-id="site_demo"></script>
+  <script>
+    async function switchRole(role, id, label) {
+      // Demo pages mint a fresh development-only signed token for the selected role.
+      try {
+        const res = await fetch("/api/v1/auth/demo-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ website_id: "site_demo", user_id: id, role: role, tenant_id: "ten_default" })
+        });
+        const data = await res.json();
+        if (data && data.token && window.UniversalChatbot && typeof window.UniversalChatbot.setSessionToken === "function") {
+          window.UniversalChatbot.setSessionToken(data.token);
+        }
+      } catch (_) {}
+      if (window.UniversalChatbot) {
+        window.UniversalChatbot.setRole(role, id, label);
+        window.UniversalChatbot.open();
+        const roleStatusEl = document.getElementById("roleStatus");
+        if (roleStatusEl) {
+          roleStatusEl.innerHTML = `Active Session: <strong>${label || role}</strong> (ID: <code>${id || 'None'}</code>) • Role: <span style="text-transform: capitalize;">${role}</span>`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

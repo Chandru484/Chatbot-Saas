@@ -1,0 +1,429 @@
+[
+  {
+    "table": "ledgroup_table",
+    "description": "Ledger groups and hierarchical group definitions.",
+    "columns": [
+      "ledgroup_uid",
+      "ledgroup_name",
+      "ledgroup_gno",
+      "ledgroup_under",
+      "ledgroup_stdgroup",
+      "ledgroup_inactive"
+    ],
+    "foreign_keys": [
+      "ledger_table.ledger_ledgroup_uid -> ledgroup_table.ledgroup_uid",
+      "ledgroup_table.ledgroup_under -> ledgroup_table.ledgroup_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "ledger_table",
+    "description": "Ledger accounts, parties, customers, suppliers, and other account records.",
+    "columns": [
+      "ledger_uid",
+      "ledger_name",
+      "ledger_printname",
+      "ledger_gno",
+      "ledger_ledgroup_uid",
+      "ledger_country_uid",
+      "ledger_state_uid",
+      "ledger_district_uid",
+      "ledger_area",
+      "ledger_gstin",
+      "ledger_street",
+      "ledger_city",
+      "ledger_pincode",
+      "ledger_mobile",
+      "ledger_opentype",
+      "ledger_inactive",
+      "ledger_stdgroup"
+    ],
+    "foreign_keys": [
+      "ledger_ledgroup_uid -> ledgroup_table.ledgroup_uid",
+      "ledger_country_uid -> country_table.country_uid",
+      "ledger_state_uid -> state_table.state_uid",
+      "ledger_district_uid -> district_table.district_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "ledger_gstin",
+      "ledger_mobile",
+      "ledger_street",
+      "ledger_city",
+      "ledger_pincode"
+    ]
+  },
+  {
+    "table": "country_table",
+    "description": "Countries.",
+    "columns": [
+      "country_uid",
+      "country_name",
+      "country_inactive"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "state_table",
+    "description": "States or provinces.",
+    "columns": [
+      "state_uid",
+      "state_name",
+      "state_country_uid",
+      "state_inactive"
+    ],
+    "foreign_keys": [
+      "state_country_uid -> country_table.country_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "district_table",
+    "description": "Districts.",
+    "columns": [
+      "district_uid",
+      "district_name",
+      "district_state_uid",
+      "district_inactive"
+    ],
+    "foreign_keys": [
+      "district_state_uid -> state_table.state_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "area_table",
+    "description": "Operational or ledger areas.",
+    "columns": [
+      "area_uid",
+      "area_name",
+      "area_under",
+      "area_stdgroup",
+      "area_inactive"
+    ],
+    "foreign_keys": [
+      "area_under -> area_table.area_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "user_table",
+    "description": "Application users and user access attributes.",
+    "columns": [
+      "user_uid",
+      "user_name",
+      "user_type",
+      "user_inactive",
+      "user_standard",
+      "user_showallarea"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": "user_uid",
+    "sensitive_columns": [
+      "password",
+      "password_hash",
+      "reset_token",
+      "session_token",
+      "refresh_token"
+    ]
+  },
+  {
+    "table": "company_table",
+    "description": "Company or organization records.",
+    "columns": [
+      "company_country_uid",
+      "company_state_uid"
+    ],
+    "foreign_keys": [
+      "company_country_uid -> country_table.country_uid",
+      "company_state_uid -> state_table.state_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "bank_account",
+      "api_key",
+      "connection_string",
+      "tax_credentials"
+    ]
+  },
+  {
+    "table": "entrynum_table",
+    "description": "Entry and document numbering configurations.",
+    "columns": [
+      "entrynum_uid",
+      "entrynum_enumno",
+      "entrynum_name",
+      "entrynum_entrytype",
+      "entrynum_method",
+      "entrynum_restarton",
+      "entrynum_printmethod",
+      "entrynum_sendwhatsapp",
+      "entrynum_sendmail",
+      "entrynum_aid"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "counter_table",
+    "description": "Counters associated with numbering configurations.",
+    "columns": [
+      "counter_uid",
+      "counter_entrynum_uid",
+      "counter_inactive",
+      "counter_nongst",
+      "counter_singlevchentry",
+      "counter_aid"
+    ],
+    "foreign_keys": [
+      "counter_entrynum_uid -> entrynum_table.entrynum_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "vch_table",
+    "description": "Vouchers or accounting entries.",
+    "columns": [
+      "vch_uid",
+      "vch_ledger_uid",
+      "vch_refbuid"
+    ],
+    "foreign_keys": [
+      "vch_ledger_uid -> ledger_table.ledger_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "amount",
+      "payment_details",
+      "bank_account",
+      "financial_notes"
+    ]
+  },
+  {
+    "table": "attendance_table",
+    "description": "Attendance records.",
+    "columns": [
+      "attendance_ledger_uid",
+      "attendance_salarytype_uid"
+    ],
+    "foreign_keys": [
+      "attendance_ledger_uid -> ledger_table.ledger_uid",
+      "attendance_salarytype_uid -> salarytype_table.salarytype_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "employee_identity",
+      "attendance_details",
+      "payroll_details"
+    ]
+  },
+  {
+    "table": "salarytype_table",
+    "description": "Salary type definitions.",
+    "columns": [
+      "salarytype_uid",
+      "salarytype_name",
+      "salarytype_inactive"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "staffsalary_table",
+    "description": "Staff salary associations and salary details.",
+    "columns": [
+      "staffsalary_ledger_uid",
+      "staffsalary_salarytype_uid"
+    ],
+    "foreign_keys": [
+      "staffsalary_ledger_uid -> ledger_table.ledger_uid",
+      "staffsalary_salarytype_uid -> salarytype_table.salarytype_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "salary",
+      "payroll_details",
+      "employee_identity"
+    ]
+  },
+  {
+    "table": "item_table",
+    "description": "Inventory items or products.",
+    "columns": [
+      "item_uid",
+      "item_name",
+      "item_unit_uid"
+    ],
+    "foreign_keys": [
+      "item_unit_uid -> unit_table.unit_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "cost",
+      "margin",
+      "supplier_details"
+    ]
+  },
+  {
+    "table": "itemgroup_table",
+    "description": "Inventory item groups.",
+    "columns": [
+      "itemgroup_uid",
+      "itemgroup_name"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "unit_table",
+    "description": "Measurement units.",
+    "columns": [
+      "unit_uid",
+      "unit_name",
+      "unit_aid"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "process_table",
+    "description": "Manufacturing or operational processes.",
+    "columns": [
+      "process_uid",
+      "process_name"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  },
+  {
+    "table": "invmas_table",
+    "description": "Inventory transaction headers.",
+    "columns": [
+      "invmas_uid",
+      "invmas_ledger_uid",
+      "invmas_process"
+    ],
+    "foreign_keys": [
+      "invmas_ledger_uid -> ledger_table.ledger_uid",
+      "invmas_process -> process_table.process_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "transaction_value",
+      "supplier_details",
+      "customer_details"
+    ]
+  },
+  {
+    "table": "invtrn_table",
+    "description": "Inventory transaction lines and lot records.",
+    "columns": [
+      "invtrn_mas_uid",
+      "invtrn_lotno",
+      "invtrn_item_uid"
+    ],
+    "foreign_keys": [
+      "invtrn_mas_uid -> invmas_table.invmas_uid",
+      "invtrn_item_uid -> item_table.item_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "quantity",
+      "rate",
+      "cost",
+      "lot_information"
+    ]
+  },
+  {
+    "table": "leddet_table",
+    "description": "Additional ledger detail records.",
+    "columns": [
+      "leddet_ledger_uid"
+    ],
+    "foreign_keys": [
+      "leddet_ledger_uid -> ledger_table.ledger_uid"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "financial_details"
+    ]
+  },
+  {
+    "table": "doc_table",
+    "description": "Documents and base64-encoded attachments.",
+    "columns": [
+      "doc_uid",
+      "doc_entry",
+      "doc_entry_uid",
+      "doc_name",
+      "doc_type",
+      "doc_basestr",
+      "doc_size"
+    ],
+    "foreign_keys": [
+      "doc_entry_uid -> polymorphic business-record reference"
+    ],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "doc_basestr",
+      "doc_name",
+      "document_contents"
+    ]
+  },
+  {
+    "table": "customcol_table",
+    "description": "User-specific custom columns and saved filters.",
+    "columns": [
+      "customcol_uid",
+      "customcol_entry",
+      "customcol_mtentry",
+      "customcol_type",
+      "customcol_details",
+      "customcol_user_uid"
+    ],
+    "foreign_keys": [
+      "customcol_user_uid -> user_table.user_uid"
+    ],
+    "user_scope_column": "customcol_user_uid",
+    "sensitive_columns": [
+      "customcol_details"
+    ]
+  },
+  {
+    "table": "tax_table",
+    "description": "Tax definitions.",
+    "columns": [
+      "tax_uid",
+      "tax_name"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": [
+      "tax_rate",
+      "tax_credentials"
+    ]
+  },
+  {
+    "table": "uqc_table",
+    "description": "Unit quantity codes.",
+    "columns": [
+      "uqc_uid",
+      "uqc_name"
+    ],
+    "foreign_keys": [],
+    "user_scope_column": null,
+    "sensitive_columns": []
+  }
+]
